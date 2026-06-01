@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>
+Checkout
+</title>
+
+<link rel="stylesheet"
+href="/css/style.css">
+
+<script
+src="https://app.sandbox.midtrans.com/snap/snap.js"
+data-client-key=
+"<%= process.env.MIDTRANS_CLIENT_KEY %>">
+</script>
+
+</head>
+<body>
+
+<section class="checkout-page">
+
+<h1>
+Checkout Payment
+</h1>
+
+<div class="checkout-box">
+
+<h2>
+Total Payment
+</h2>
+
+<h1>
+Rp 500.000
+</h1>
+
+<button id="pay-button">
+
+Pay Now
+
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+document.getElementById(
+'pay-button'
+).onclick = async()=>{
+
+const response =
+await fetch('/checkout',{
+
+method:'POST',
+
+headers:{
+'Content-Type':
+'application/json'
+},
+
+body:JSON.stringify({
+
+total:500000
+
+})
+
+});
+
+const data =
+await response.json();
+
+snap.pay(data.token);
+
+};
+
+</script>
+
+</body>
+</html>
